@@ -1,16 +1,33 @@
-# React + Vite
+```mermaid
+graph TD
+    subgraph Med["Médico"]
+        A1[Atención Médica y Prescripción] --> A2[Definir indicación, dosis, dilución,<br>velocidad y exámenes si aplican]
+    end
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+    subgraph Farm["Bioquímico Farmacéutico"]
+        B1[Validación de la Prescripción] --> B2[Verificar antecedentes y<br>Despacho de Medicación]
+    end
 
-Currently, two official plugins are available:
+    subgraph Enf["Enfermería"]
+        C1[Preparación de Seguridad:<br>Verificar Hierro Sacarosa y<br>Kit de Código Azul]
+        C2[Inicio de Infusión:<br>Lenta primeros 10 min con<br>observación visual directa]
+        C3[Vigilancia Activa:<br>Identificar disnea, dolor torácico,<br>hipotensión o prurito]
+        C4{¿Sospecha de<br>reacción?}
+        C5[Proceder a Sección 8B:<br>Protocolo de Emergencia]
+        C6[Finalización:<br>Concluir tiempo programado<br>y registrar tolerancia]
+    end
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    subgraph Pac["Paciente"]
+        D1[Recepción de Medicación]
+        D2((Terminar))
+    end
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    A2 --> B1
+    B2 --> C1
+    C1 --> C2
+    C2 --> C3
+    C3 --> C4
+    C4 -- Sí --> C5
+    C4 -- No --> C6
+    C6 --> D1
+    D1 --> D2 ```
